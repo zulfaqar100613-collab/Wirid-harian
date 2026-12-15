@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Wirid Harian</title>
+<title>Daily Wirid</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f5c4a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -43,24 +43,24 @@ textarea{min-height:110px;resize:vertical}
 <body>
 <main>
   <header>
-    <div><h1>Wirid Harian</h1><p id="sub"></p></div>
-    <button class="primary" id="add">Tambah wirid</button>
+    <div><h1>Daily Wirid</h1><p id="sub"></p></div>
+    <button class="primary" id="add">Add wirid</button>
   </header>
   <section id="list"></section>
-  <p id="empty" hidden>Belum ada wirid. Tekan “Tambah wirid” untuk mula.</p>
-  <div class="tools"><button id="exp">Simpan salinan</button><button id="imp">Pulihkan salinan</button></div>
+  <p id="empty" hidden>No wirid yet. Tap “Add wirid” to start.</p>
+  <div class="tools"><button id="exp">Save backup</button><button id="imp">Restore backup</button></div>
   <input type="file" id="file" accept="application/json" hidden>
   <p id="note"></p>
 </main>
 
 <div id="sheet" hidden><div class="in">
-  <h1 id="sheetTitle">Tambah wirid</h1>
-  <label for="fTitle">Nama wirid</label><input id="fTitle" autocomplete="off">
-  <label for="fAr">Teks Arab</label><textarea id="fAr" dir="rtl"></textarea>
-  <label for="fTl">Rumi</label><textarea id="fTl"></textarea>
-  <label for="fMs">Maksud</label><textarea id="fMs"></textarea>
-  <div class="row"><button class="primary" id="save">Simpan</button><button id="cancel">Batal</button></div>
-  <div class="row"><button id="del" hidden>Buang wirid ini</button></div>
+  <h1 id="sheetTitle">Add wirid</h1>
+  <label for="fTitle">Wirid name</label><input id="fTitle" autocomplete="off">
+  <label for="fAr">Arabic text</label><textarea id="fAr" dir="rtl"></textarea>
+  <label for="fTl">Transliteration</label><textarea id="fTl"></textarea>
+  <label for="fMs">Meaning</label><textarea id="fMs"></textarea>
+  <div class="row"><button class="primary" id="save">Save</button><button id="cancel">Cancel</button></div>
+  <div class="row"><button id="del" hidden>Delete this wirid</button></div>
 </div></div>
 
 <script>
@@ -70,16 +70,16 @@ var SEED=[
 {id:'w1',order:1,doneDate:'',title:'Doa Faqqihnā fid-Dīn',
 arabic:'اللَّهُمَّ فَقِّهْنَا فِي الدِّينِ، وَعَلِّمْنَا التَّأْوِيلَ، وَاهْدِنَا إِلَى سَوَاءِ السَّبِيلِ، وَأَلْهِمْنَا إِلْهَامَ الْمَلَائِكَةِ الْمُقَرَّبِينَ',
 rumi:'Allāhumma faqqihnā fid-dīn, wa ʿallimnā at-taʾwīl, wahdinā ilā sawāʾis-sabīl, wa alhimnā ilhāmal-malāʾikatil-muqarrabīn.',
-maksud:'Ya Allah, fahamkanlah kami dalam urusan agama, ajarkanlah kepada kami takwil (tafsiran), tunjukkanlah kami ke jalan yang lurus, dan ilhamkanlah kami dengan ilham para malaikat yang dekat (dengan-Mu).'},
-{id:'w2',order:2,doneDate:'',title:'Teks Sulaiman',
+maksud:'O Allah, grant us understanding of the religion, teach us its interpretation, guide us to the straight path, and inspire us with the inspiration of the angels brought near (to You).'},
+{id:'w2',order:2,doneDate:'',title:'Sulaiman Text',
 arabic:'إِنَّهُ مِنْ سُلَيْمَانَ وَإِنَّهُ بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\n\nاللَّهُمَّ عِنْدَ خَلْفِ صُورَةِ سُلَيْمَانَ وَمُلْكِ سُلَيْمَانَ مِنَ الْمَشْرِقِ وَالْمَغْرِبِ لِذَاتِهِ وَصِفَاتِهِ وَأَفْعَالِهِ وَقُوَّاتِهِ وَسَلَامَتِهِ\n\nيَا جِبْرَائِيلُ وَيَا مِيكَائِيلُ وَيَا إِسْرَافِيلُ وَيَا عِزْرَائِيلُ، وَمُلْكُ سُلَيْمَانَ مِنَ الْمَشْرِقِ وَالْمَغْرِبِ جِنًّا وَإِنْسَانًا وَرِيحًا وَغَمَامًا، وَسَلَامًا تَسْلِيمًا كَثِيرًا كَثِيرًا\n\nفَسُبْحَانَهُ وَتَعَالَى جَلَّ جَلَالُهُ وَكَمَالُهُ عَلِيمًا\n\nيَا إِبْلِيسُ وَالشَّيْطَانُ سَاكِنًا فِي الظُّلُمَاتِ وَالنُّورِ\n\nيَا رَبَّنَا تَقَبَّلْ سُلَيْمَانَ، وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ',
 rumi:'Innahu min Sulaymāna wa innahu bismillāhir-raḥmānir-raḥīm.\n\nAllāhumma ʿinda khalfi ṣūrati Sulaymāna wa mulki Sulaymāna minal-mashriqi wal-maghrib, li-dhātihi wa ṣifātihi wa afʿālihi wa quwwātihi wa salāmatih.\n\nYā Jibrāʾīlu wa yā Mīkāʾīlu wa yā Isrāfīlu wa yā ʿIzrāʾīl, wa mulku Sulaymāna minal-mashriqi wal-maghrib, jinnan wa insānan wa rīḥan wa ghamāmā, wa salāman taslīman kathīran kathīrā.\n\nFa-subḥānahu wa taʿālā jalla jalāluhu wa kamāluhu ʿalīmā.\n\nYā Iblīsu wash-shayṭānu sākinan fiẓ-ẓulumāti wan-nūr.\n\nYā Rabbanā taqabbal Sulaymān, wa ṣallallāhu ʿalā sayyidinā Muḥammadin wa ʿalā ālihi wa ṣaḥbihi wa sallam.',
-maksud:'Sesungguhnya (surat) itu dari Sulaiman, dan sesungguhnya ia dengan nama Allah Yang Maha Pemurah lagi Maha Penyayang.\n\nYa Allah, … kerajaan Sulaiman dari timur dan barat, bagi zat, sifat, perbuatan, kekuatan dan keselamatannya. (Ayat ini tidak jelas maknanya.)\n\nWahai Jibril, Mikail, Israfil dan Izrail, dan kerajaan Sulaiman dari timur dan barat, jin, manusia, angin dan awan, serta salam dan penghormatan yang banyak.\n\nMaha Suci Allah dan Maha Tinggi, agung kebesaran dan kesempurnaan-Nya, Maha Mengetahui.\n\nWahai Iblis dan syaitan yang menetap dalam kegelapan dan cahaya.\n\nWahai Tuhan kami, terimalah Sulaiman. Selawat ke atas Nabi Muhammad, keluarga dan sahabatnya.'}
+maksud:'Indeed it is from Solomon, and indeed it is: In the name of Allah, the Most Gracious, the Most Merciful.\n\nO Allah, … the kingdom of Solomon from the east and the west, for its essence, attributes, actions, powers and safety. (The meaning of this line is unclear.)\n\nO Jibril, Mikail, Israfil and Izrail, and the kingdom of Solomon from the east and the west, jinn, humans, wind and clouds, with abundant peace and greetings.\n\nGlory be to Allah, Exalted, majestic in His grandeur and perfection, All-Knowing.\n\nO Iblis and the devil who dwell in darkness and light.\n\nO our Lord, accept Solomon. Blessings upon our master Muhammad, his family and his companions, and peace.'}
 ];
 var $=function(i){return document.getElementById(i)};
 var items=[],editing=null,armed=false;
 function load(){try{var r=localStorage.getItem(KEY);if(r){items=JSON.parse(r);return}}catch(e){}items=SEED.slice();save()}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){$('note').textContent='Gagal menyimpan di peranti ini.'}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){$('note').textContent='Could not save on this device.'}}
 function today(){return new Date().toLocaleDateString('en-CA')}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function render(){
@@ -88,23 +88,23 @@ function render(){
   s.forEach(function(w){
     var d=w.doneDate===t;if(d)done++;
     var c=el('article','card'+(d?' done':'')),h=el('div','head');
-    h.appendChild(el('h2','',w.title||'Tanpa nama'));
+    h.appendChild(el('h2','',w.title||'Untitled'));
     var eb=el('button','','Edit');eb.onclick=function(){openSheet(w)};h.appendChild(eb);c.appendChild(h);
     if(w.arabic)c.appendChild(el('p','ar',w.arabic));
     if(w.rumi)c.appendChild(el('p','tl',w.rumi));
     if(w.maksud)c.appendChild(el('p','ms',w.maksud));
-    var b=el('button','doneBtn',d?'Selesai hari ini ✓':'Tandakan selesai');
+    var b=el('button','doneBtn',d?'Done today ✓':'Mark as done');
     b.onclick=function(){w.doneDate=d?'':t;save();render()};c.appendChild(b);list.appendChild(c);
   });
-  $('sub').textContent=s.length?done+' daripada '+s.length+' selesai hari ini':'';
+  $('sub').textContent=s.length?done+' of '+s.length+' done today':'';
   $('empty').hidden=s.length>0;
 }
 function openSheet(w){
   editing=w||null;armed=false;
-  $('sheetTitle').textContent=w?'Edit wirid':'Tambah wirid';
+  $('sheetTitle').textContent=w?'Edit wirid':'Add wirid';
   $('fTitle').value=w?w.title||'':'';$('fAr').value=w?w.arabic||'':'';
   $('fTl').value=w?w.rumi||'':'';$('fMs').value=w?w.maksud||'':'';
-  $('del').hidden=!w;$('del').textContent='Buang wirid ini';$('sheet').hidden=false;$('fTitle').focus();
+  $('del').hidden=!w;$('del').textContent='Delete this wirid';$('sheet').hidden=false;$('fTitle').focus();
 }
 function closeSheet(){$('sheet').hidden=true;editing=null}
 $('add').onclick=function(){openSheet(null)};
@@ -119,21 +119,31 @@ $('save').onclick=function(){
 };
 $('del').onclick=function(){
   if(!editing)return;
-  if(!armed){armed=true;$('del').textContent='Tekan sekali lagi untuk sahkan buang';return}
+  if(!armed){armed=true;$('del').textContent='Tap again to confirm delete';return}
   items=items.filter(function(w){return w!==editing});save();closeSheet();render();
 };
 $('exp').onclick=function(){
   var u=URL.createObjectURL(new Blob([JSON.stringify(items,null,1)],{type:'application/json'}));
-  var a=document.createElement('a');a.href=u;a.download='wirid-harian-salinan.json';document.body.appendChild(a);a.click();a.remove();
+  var a=document.createElement('a');a.href=u;a.download='daily-wirid-backup.json';document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(u)},1000);
 };
 $('imp').onclick=function(){$('file').click()};
 $('file').onchange=function(){
   var f=this.files[0];if(!f)return;var r=new FileReader();
-  r.onload=function(){try{var a=JSON.parse(r.result);if(!Array.isArray(a))throw 0;items=a;save();render();$('note').textContent='Salinan dipulihkan: '+a.length+' wirid.'}catch(e){$('note').textContent='Fail salinan tidak sah.'}};
+  r.onload=function(){try{var a=JSON.parse(r.result);if(!Array.isArray(a))throw 0;items=a;save();render();$('note').textContent='Backup restored: '+a.length+' wirid.'}catch(e){$('note').textContent='Invalid backup file.'}};
   r.readAsText(f);this.value='';
 };
-load();render();
+function migrate(){
+  var v=null;try{v=localStorage.getItem('wirid.seedv')}catch(e){}
+  if(v==='2')return;
+  items.forEach(function(w){
+    if(w.id==='w1'&&/^Ya Allah, fahamkanlah/.test(w.maksud||''))w.maksud=SEED[0].maksud;
+    if(w.id==='w2'&&/^Sesungguhnya \(surat\)/.test(w.maksud||''))w.maksud=SEED[1].maksud;
+    if(w.id==='w2'&&w.title==='Teks Sulaiman')w.title=SEED[1].title;
+  });
+  save();try{localStorage.setItem('wirid.seedv','2')}catch(e){}
+}
+load();migrate();render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 })();
 </script>
