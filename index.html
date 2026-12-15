@@ -23,9 +23,9 @@ button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px
 .card.done{background:var(--done)}
 .head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
 .head h2{font-size:1.1rem;margin:0}
-.ar{font-family:"Scheherazade New","Traditional Arabic","Geeza Pro",serif;direction:rtl;text-align:center;font-size:clamp(2rem,9vw,3.2rem);line-height:2.1;margin:6px 0 10px;white-space:pre-line}
-.tl{font-style:italic;font-size:clamp(1.15rem,4.8vw,1.5rem);color:var(--accent);text-align:center;margin:0 0 12px;white-space:pre-line}
-.ms{font-size:clamp(1.05rem,4.4vw,1.3rem);text-align:center;margin:0 0 14px;white-space:pre-line}
+.ar{font-family:"Scheherazade New","Traditional Arabic","Geeza Pro",serif;direction:rtl;text-align:center;font-size:clamp(1.7rem,7.5vw,2.6rem);line-height:2.1;margin:6px 0 10px;white-space:pre-line}
+.tl{font-style:italic;font-size:clamp(1rem,4vw,1.2rem);color:var(--accent);text-align:center;margin:0 0 12px;white-space:pre-line}
+.ms{font-size:clamp(.95rem,3.8vw,1.1rem);text-align:center;margin:0 0 14px;white-space:pre-line}
 .doneBtn{width:100%}
 .card.done .doneBtn{background:var(--accent);color:#fff;border-color:var(--accent)}
 #empty,#note{text-align:center;color:var(--muted)}
@@ -38,10 +38,16 @@ input,textarea{width:100%;font:inherit;font-size:1.1rem;padding:10px 12px;border
 textarea{min-height:110px;resize:vertical}
 #fAr{direction:rtl;font-family:"Scheherazade New","Traditional Arabic",serif;font-size:1.6rem;line-height:1.9;min-height:160px}
 .row{display:flex;gap:10px;margin-top:18px}.row button{flex:1}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;margin-bottom:12px;padding:12px 16px;font-size:1.15rem;text-align:left;border-radius:14px}
+.item.done{background:var(--done);border-color:var(--accent)}
+.tick{color:var(--accent);font-weight:700;font-size:1.3rem}
+.dh,.nav{display:flex;gap:10px;margin:0 0 12px}.nav button{flex:1}.dh{justify-content:space-between}
+#detail h1{font-size:1.3rem;margin:4px 0;text-align:center}
 </style>
 </head>
 <body>
 <main>
+  <div id="home">
   <header>
     <div><h1>Daily Wirid</h1><p id="sub"></p></div>
     <button class="primary" id="add">Add wirid</button>
@@ -49,6 +55,8 @@ textarea{min-height:110px;resize:vertical}
   <section id="list"></section>
   <p id="empty" hidden>No wirid yet. Tap “Add wirid” to start.</p>
   <div class="tools"><button id="exp">Save backup</button><button id="imp">Restore backup</button></div>
+  </div>
+  <section id="detail" hidden></section>
   <input type="file" id="file" accept="application/json" hidden>
   <p id="note"></p>
 </main>
@@ -82,23 +90,50 @@ function load(){try{var r=localStorage.getItem(KEY);if(r){items=JSON.parse(r);re
 function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){$('note').textContent='Could not save on this device.'}}
 function today(){return new Date().toLocaleDateString('en-CA')}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function render(){
-  var list=$('list');list.textContent='';var t=today(),done=0;
-  var s=items.slice().sort(function(a,b){return (a.order||0)-(b.order||0)});
+var cameFromList=false;
+function sorted(){return items.slice().sort(function(a,b){return (a.order||0)-(b.order||0)})}
+function go(id){location.replace('#'+encodeURIComponent(id))}
+function goBack(){if(cameFromList&&history.length>1){history.back()}else{location.hash=''}}
+function route(){
+  var id=decodeURIComponent(location.hash.slice(1));
+  var w=items.filter(function(x){return x.id===id})[0];
+  $('home').hidden=!!w;$('detail').hidden=!w;
+  if(w){showDetail(w);window.scrollTo(0,0)}else showList();
+}
+function render(){route()}
+function showList(){
+  var list=$('list');list.textContent='';var t=today(),done=0,s=sorted();
   s.forEach(function(w){
     var d=w.doneDate===t;if(d)done++;
-    var c=el('article','card'+(d?' done':'')),h=el('div','head');
-    h.appendChild(el('h2','',w.title||'Untitled'));
-    var eb=el('button','','Edit');eb.onclick=function(){openSheet(w)};h.appendChild(eb);c.appendChild(h);
-    if(w.arabic)c.appendChild(el('p','ar',w.arabic));
-    if(w.rumi)c.appendChild(el('p','tl',w.rumi));
-    if(w.maksud)c.appendChild(el('p','ms',w.maksud));
-    var b=el('button','doneBtn',d?'Done today ✓':'Mark as done');
-    b.onclick=function(){w.doneDate=d?'':t;save();render()};c.appendChild(b);list.appendChild(c);
+    var b=el('button','item'+(d?' done':''));
+    b.appendChild(el('span','',w.title||'Untitled'));
+    b.appendChild(el('span','tick',d?'✓':'›'));
+    b.onclick=function(){cameFromList=true;location.hash=encodeURIComponent(w.id)};
+    list.appendChild(b);
   });
   $('sub').textContent=s.length?done+' of '+s.length+' done today':'';
   $('empty').hidden=s.length>0;
 }
+function showDetail(w){
+  var box=$('detail');box.textContent='';var t=today(),d=w.doneDate===t,s=sorted(),i=s.indexOf(w);
+  var top=el('div','dh');
+  var bk=el('button','','← Back');bk.onclick=goBack;top.appendChild(bk);
+  var eb=el('button','','Edit');eb.onclick=function(){openSheet(w)};top.appendChild(eb);
+  box.appendChild(top);
+  var c=el('article','card'+(d?' done':''));
+  c.appendChild(el('h1','',w.title||'Untitled'));
+  if(w.arabic)c.appendChild(el('p','ar',w.arabic));
+  if(w.rumi)c.appendChild(el('p','tl',w.rumi));
+  if(w.maksud)c.appendChild(el('p','ms',w.maksud));
+  var b=el('button','doneBtn',d?'Done today ✓':'Mark as done');
+  b.onclick=function(){w.doneDate=d?'':t;save();showDetail(w)};
+  c.appendChild(b);box.appendChild(c);
+  var nav=el('div','nav');
+  if(i>0){var p=el('button','','‹ Previous');p.onclick=function(){go(s[i-1].id)};nav.appendChild(p)}
+  if(i<s.length-1){var n=el('button','','Next ›');n.onclick=function(){go(s[i+1].id)};nav.appendChild(n)}
+  box.appendChild(nav);
+}
+window.addEventListener('hashchange',route);
 function openSheet(w){
   editing=w||null;armed=false;
   $('sheetTitle').textContent=w?'Edit wirid':'Add wirid';
