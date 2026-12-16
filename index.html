@@ -30,7 +30,7 @@ button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px
 .doneBtn{width:100%}
 .card.done .doneBtn{background:var(--accent);color:#fff;border-color:var(--accent)}
 #empty,#note{text-align:center;color:var(--muted)}
-.tools{display:flex;gap:10px;margin-top:24px}.tools button{flex:1}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.tools button{flex:1}
 #sheet{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));z-index:5}
 #sheet[hidden]{display:none}
 #sheet .in{max-width:720px;margin:0 auto}
@@ -57,12 +57,13 @@ textarea{min-height:110px;resize:vertical}
   </header>
   <section id="list"></section>
   <p id="empty" hidden>No wirid yet. Tap “Add wirid” to start.</p>
-  <div class="tools"><button id="exp">Save backup</button><button id="imp">Restore backup</button></div>
+  <div class="tools"><button id="exp">Save backup</button><button id="imp">Restore backup</button><button id="imp2" style="flex-basis:100%">Import wirid from file</button></div>
   </div>
   <section id="detail" hidden></section>
   <input type="file" id="file" accept="application/json" hidden>
+  <input type="file" id="file2" accept="application/json,.json" hidden>
   <p id="note"></p>
-  <p class="ver">Version 11</p>
+  <p class="ver">Version 12</p>
 </main>
 
 <div id="sheet" hidden><div class="in">
@@ -186,6 +187,22 @@ function migrate(){
   });
   save();try{localStorage.setItem('wirid.seedv','2')}catch(e){}
 }
+$('imp2').onclick=function(){$('file2').click()};
+$('file2').onchange=function(){
+  var f=this.files[0];if(!f)return;var rd=new FileReader();
+  rd.onload=function(){try{
+    var a=JSON.parse(rd.result);if(!Array.isArray(a))throw 0;
+    var add=0,skip=0,mx=items.reduce(function(m,w){return Math.max(m,w.order||0)},0);
+    a.forEach(function(n,i){
+      if(!n||!(n.title||n.arabic)){skip++;return}
+      var dup=items.some(function(w){return (n.id&&w.id===n.id)||(w.title||'').toLowerCase()===(n.title||'').toLowerCase()});
+      if(dup){skip++;return}
+      items.push({id:'w'+Date.now()+'_'+i,title:n.title||'',arabic:n.arabic||'',rumi:n.rumi||'',maksud:n.maksud||'',order:++mx,doneDate:''});add++;
+    });
+    save();render();$('note').textContent='Added '+add+' wirid'+(skip?' ('+skip+' skipped, already in the app)':'')+'.';
+  }catch(e){$('note').textContent='Invalid wirid file.'}};
+  rd.readAsText(f);this.value='';
+};
 load();migrate();render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 })();
