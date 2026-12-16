@@ -7,8 +7,9 @@
 <meta name="theme-color" content="#1f5c4a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Scheherazade+New:wght@400;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"UthmanicHafs";src:url("uthmanic-hafs.ttf") format("truetype"),url("https://cdn.jsdelivr.net/gh/thetruetruth/quran-data-kfgqpc@main/hafs/font/hafs.18.woff2") format("woff2"),url("https://cdn.jsdelivr.net/gh/thetruetruth/quran-data-kfgqpc@main/hafs/font/hafs.18.ttf") format("truetype");font-display:swap}
 :root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#000;--muted:#444;--accent:#1f5c4a;--line:#e4e4e4;--done:#eef6f0;
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
@@ -23,9 +24,9 @@ button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px
 .card.done{background:var(--done)}
 .head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
 .head h2{font-size:1.1rem;margin:0}
-.ar{font-family:"Scheherazade New","Traditional Arabic","Geeza Pro",serif;direction:rtl;text-align:center;font-size:calc(clamp(1.7rem,7.5vw,2.6rem)*var(--fs,1));line-height:2.1;margin:6px 0 10px;white-space:pre-line}
-.tl{font-style:italic;font-size:calc(clamp(1rem,4vw,1.2rem)*var(--fs,1));color:var(--accent);text-align:center;margin:0 0 12px;white-space:pre-line}
-.ms{font-size:calc(clamp(.95rem,3.8vw,1.1rem)*var(--fs,1));text-align:center;margin:0 0 14px;white-space:pre-line}
+.ar{font-family:"UthmanicHafs","Amiri Quran","Scheherazade New","Traditional Arabic","Geeza Pro",serif;direction:rtl;text-align:center;font-size:calc(clamp(1.7rem,7.5vw,2.6rem)*var(--fs,1));line-height:1.9;margin:6px 0 10px;white-space:pre-line}
+.tl{font-style:italic;font-size:calc(clamp(1.15rem,5.3vw,1.5rem)*var(--fs,1));color:var(--accent);text-align:center;margin:0 0 12px;white-space:pre-line}
+.ms{font-size:calc(clamp(1.1rem,5.2vw,1.45rem)*var(--fs,1));text-align:center;margin:0 0 14px;white-space:pre-line}
 .doneBtn{width:100%}
 .card.done .doneBtn{background:var(--accent);color:#fff;border-color:var(--accent)}
 #empty,#note{text-align:center;color:var(--muted)}
@@ -36,7 +37,7 @@ button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px
 label{display:block;margin:14px 0 4px;color:var(--muted)}
 input,textarea{width:100%;font:inherit;font-size:1.1rem;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
 textarea{min-height:110px;resize:vertical}
-#fAr{direction:rtl;font-family:"Scheherazade New","Traditional Arabic",serif;font-size:1.6rem;line-height:1.9;min-height:160px}
+#fAr{direction:rtl;font-family:"UthmanicHafs","Amiri Quran","Scheherazade New","Traditional Arabic",serif;font-size:1.6rem;line-height:1.9;min-height:160px}
 .row{display:flex;gap:10px;margin-top:18px}.row button{flex:1}
 .item{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;margin-bottom:12px;padding:12px 16px;font-size:1.15rem;text-align:left;border-radius:14px}
 .item.done{background:var(--done);border-color:var(--accent)}
@@ -44,6 +45,7 @@ textarea{min-height:110px;resize:vertical}
 .dh,.nav{display:flex;gap:10px;margin:0 0 12px}.nav button{flex:1}.dh{justify-content:space-between}
 #detail h1{font-size:1.3rem;margin:4px 0;text-align:center}
 .sz{display:flex;gap:8px}.sz button{padding:0 12px;min-width:46px;font-weight:600}
+.ver{text-align:center;color:#888;font-size:.85rem;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -60,6 +62,7 @@ textarea{min-height:110px;resize:vertical}
   <section id="detail" hidden></section>
   <input type="file" id="file" accept="application/json" hidden>
   <p id="note"></p>
+  <p class="ver">Version 11</p>
 </main>
 
 <div id="sheet" hidden><div class="in">
@@ -127,7 +130,7 @@ function showDetail(w){
   box.appendChild(top);
   var c=el('article','card'+(d?' done':''));
   c.appendChild(el('h1','',w.title||'Untitled'));
-  if(w.arabic)c.appendChild(el('p','ar',w.arabic));
+  if(w.arabic)c.appendChild(el('p','ar',w.arabic.replace(/\n\s*\n+/g,'\n')));
   if(w.rumi)c.appendChild(el('p','tl',w.rumi));
   if(w.maksud)c.appendChild(el('p','ms',w.maksud));
   var b=el('button','doneBtn',d?'Done today ✓':'Mark as done');
