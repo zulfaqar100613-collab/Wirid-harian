@@ -24,7 +24,7 @@ button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px
 .card.done{background:var(--done)}
 .head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
 .head h2{font-size:1.1rem;margin:0}
-.ar{font-family:"UthmanicHafs","Amiri Quran","Scheherazade New","Traditional Arabic","Geeza Pro",serif;direction:rtl;text-align:center;font-size:calc(clamp(1.7rem,7.5vw,2.6rem)*var(--fs,1));line-height:1.9;margin:6px 0 10px;white-space:pre-line}
+.ar{font-family:"UthmanicHafs","Amiri Quran","Scheherazade New","Traditional Arabic","Geeza Pro",serif;direction:rtl;text-align:center;font-size:calc(clamp(1.7rem,7.5vw,2.6rem)*var(--fs,1));line-height:1.6;margin:6px 0 10px;white-space:pre-line}
 .tl{font-style:italic;font-size:calc(clamp(1.15rem,5.3vw,1.5rem)*var(--fs,1));color:var(--accent);text-align:center;margin:0 0 12px;white-space:pre-line}
 .ms{font-size:calc(clamp(1.1rem,5.2vw,1.45rem)*var(--fs,1));text-align:center;margin:0 0 14px;white-space:pre-line}
 .doneBtn{width:100%}
@@ -46,6 +46,11 @@ textarea{min-height:110px;resize:vertical}
 #detail h1{font-size:1.3rem;margin:4px 0;text-align:center}
 .sz{display:flex;gap:8px}.sz button{padding:0 12px;min-width:46px;font-weight:600}
 .ver{text-align:center;color:#888;font-size:.85rem;margin:8px 0 0}
+.arblock{margin:6px 0 10px}.arl{margin:0}
+.arn{display:flex;align-items:flex-start;gap:.4em}
+.arn .num{flex:0 0 1.5em;text-align:center;color:var(--accent);font-size:.6em;font-weight:700;line-height:2.8}
+.arn .txt{flex:1;text-align:center}
+.cnt{font-size:.5em;color:var(--accent);font-weight:700;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -63,7 +68,7 @@ textarea{min-height:110px;resize:vertical}
   <input type="file" id="file" accept="application/json" hidden>
   <input type="file" id="file2" accept="application/json,.json" hidden>
   <p id="note"></p>
-  <p class="ver">Version 12</p>
+  <p class="ver">Version 15</p>
 </main>
 
 <div id="sheet" hidden><div class="in">
@@ -122,6 +127,26 @@ function showList(){
   $('sub').textContent=s.length?done+' of '+s.length+' done today':'';
   $('empty').hidden=s.length>0;
 }
+function withCount(node,txt){
+  var m=txt.match(/^(.*?)\s+((?:سكالي|تيك كالي|توجه كالي|٤ كالي|ليم فوله كالي)(?: \([٠-٩]+×\))?(?:،.*)?)$/);
+  if(m){node.appendChild(document.createTextNode(m[1]+' '));node.appendChild(el('span','cnt',m[2]))}
+  else{
+    var parts=txt.split(/([٠-٩]+ كالي)/);
+    if(parts.length>1){parts.forEach(function(q,i){if(i%2)node.appendChild(el('span','cnt',q));else node.appendChild(document.createTextNode(q))})}
+    else node.textContent=txt;
+  }
+}
+function arBlock(txt){
+  var box=el('div','arblock');
+  txt.split('\n').forEach(function(l){
+    l=l.trim();if(!l)return;
+    var m=l.match(/^\(([^)]{1,4})\)\s*(.*)$/),row;
+    if(m){row=el('div','ar arl arn');row.appendChild(el('span','num',m[1]));var tx=el('span','txt');withCount(tx,m[2]);row.appendChild(tx)}
+    else{row=el('div','ar arl');withCount(row,l)}
+    box.appendChild(row);
+  });
+  return box;
+}
 function showDetail(w){
   var box=$('detail');box.textContent='';var t=today(),d=w.doneDate===t,s=sorted(),i=s.indexOf(w);
   var top=el('div','dh');
@@ -131,7 +156,7 @@ function showDetail(w){
   box.appendChild(top);
   var c=el('article','card'+(d?' done':''));
   c.appendChild(el('h1','',w.title||'Untitled'));
-  if(w.arabic)c.appendChild(el('p','ar',w.arabic.replace(/\n\s*\n+/g,'\n')));
+  if(w.arabic)c.appendChild(arBlock(w.arabic));
   if(w.rumi)c.appendChild(el('p','tl',w.rumi));
   if(w.maksud)c.appendChild(el('p','ms',w.maksud));
   var b=el('button','doneBtn',d?'Done today ✓':'Mark as done');
