@@ -48,9 +48,9 @@ textarea{min-height:110px;resize:vertical}
 .ver{text-align:center;color:#888;font-size:.85rem;margin:8px 0 0}
 .arblock{margin:6px 0 10px}.arl{margin:0}
 .arn{display:flex;align-items:flex-start;gap:.4em}
-.arn .num{flex:0 0 1.5em;text-align:center;color:var(--accent);font-size:.6em;font-weight:700;line-height:2.8}
+.arn .num{flex:0 0 1.8em;text-align:center;color:var(--accent);font-family:"Scheherazade New","Traditional Arabic",serif;font-size:.45em;font-weight:700;line-height:3.7}
 .arn .txt{flex:1;text-align:center}
-.cnt{font-size:.5em;color:var(--accent);font-weight:700;white-space:nowrap}
+.cnt{font-family:"Scheherazade New","Traditional Arabic",serif;font-size:.38em;color:var(--accent);font-weight:700;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -68,7 +68,7 @@ textarea{min-height:110px;resize:vertical}
   <input type="file" id="file" accept="application/json" hidden>
   <input type="file" id="file2" accept="application/json,.json" hidden>
   <p id="note"></p>
-  <p class="ver">Version 16</p>
+  <p class="ver">Version 18</p>
 </main>
 
 <div id="sheet" hidden><div class="in">
@@ -128,7 +128,7 @@ function showList(){
   $('empty').hidden=s.length>0;
 }
 function withCount(node,txt){
-  var m=txt.match(/^(.*?)\s+((?:سكالي|تيك كالي|توجه كالي|٤ كالي|ليم فوله كالي)(?: \([٠-٩]+×\))?(?:،.*)?)$/);
+  var m=txt.match(/^(.*?)\s+((?:سكالي|تيك كالي|توجه كالي|٤ كالي|ليم فوله كالي)(?: \([٠-٩]+×\))?(?:،.*)?)$/)||txt.match(/^(.*?)\s+(\(×[٠-٩]+\))$/);
   if(m){node.appendChild(document.createTextNode(m[1]+' '));node.appendChild(el('span','cnt',m[2]))}
   else{
     var parts=txt.split(/([٠-٩]+ كالي)/);
