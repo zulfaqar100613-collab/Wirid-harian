@@ -51,6 +51,7 @@ textarea{min-height:110px;resize:vertical}
 .arn .num{flex:0 0 1.8em;text-align:center;color:var(--accent);font-family:"Scheherazade New","Traditional Arabic",serif;font-size:.45em;font-weight:700;line-height:3.7}
 .arn .txt{flex:1;text-align:center}
 .cnt{font-family:"Scheherazade New","Traditional Arabic",serif;font-size:.38em;color:var(--accent);font-weight:700;white-space:nowrap}
+.star{font-size:.8em;color:var(--accent);vertical-align:middle;margin-inline-start:.2em}
 </style>
 </head>
 <body>
@@ -68,7 +69,7 @@ textarea{min-height:110px;resize:vertical}
   <input type="file" id="file" accept="application/json" hidden>
   <input type="file" id="file2" accept="application/json,.json" hidden>
   <p id="note"></p>
-  <p class="ver">Version 21</p>
+  <p class="ver">Version 24</p>
 </main>
 
 <div id="sheet" hidden><div class="in">
@@ -128,10 +129,12 @@ function showList(){
   $('empty').hidden=s.length>0;
 }
 function withCount(node,txt){
-  var m=txt.match(/^(.*?)\s+((?:سكالي|تيݢ كالي|تيك كالي|توجه كالي|[0-9٤] كالي|ليم فوله كالي)(?: \([٠-٩]+×\))?(?:،.*)?)$/)||txt.match(/^(.*?)\s+(\(×[٠-٩]+\))$/);
+  var sm=txt.match(/^(.*?)\s*[✱*]$/);
+  if(sm){node.appendChild(document.createTextNode(sm[1]+' '));node.appendChild(el('span','star','•'));return}
+  var m=txt.match(/^(.*?)\s+((?:سكالي|تيݢ كالي|تيك كالي|توجه كالي|[0-9٤] كالي|ليم فوله كالي)(?: \([٠-٩]+×\))?(?:،.*)?)$/);
   if(m){node.appendChild(document.createTextNode(m[1]+' '));node.appendChild(el('span','cnt',m[2]))}
   else{
-    var parts=txt.split(/([0-9٠-٩]+ كالي)/);
+    var parts=txt.split(/(\([٠-٩]+×\)|\(×[٠-٩]+\)|[0-9٠-٩]+ كالي)/);
     if(parts.length>1){parts.forEach(function(q,i){if(i%2)node.appendChild(el('span','cnt',q));else node.appendChild(document.createTextNode(q))})}
     else node.textContent=txt;
   }
